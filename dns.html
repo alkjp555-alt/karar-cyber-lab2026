@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KARAR DNS LOOKUP</title>
+<style>
+body{background:#050807;color:#eafff0;font-family:Arial;text-align:center;padding:25px}
+h1{color:#00ff66}
+.card{background:#101b14;border:1px solid #00ff66;border-radius:14px;padding:22px;max-width:450px;margin:35px auto}
+input{width:90%;padding:13px;background:#050807;color:white;border:1px solid #00ff66}
+button{margin-top:15px;padding:12px 25px;background:#00ff66;border:0}
+#result{margin-top:20px;direction:ltr;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>KARAR CYBER LAB</h1>
+<div class="card">
+<h2>DNS LOOKUP</h2>
+<p>ابحث عن عنوان IP للنطاق</p>
+<input id="domain" placeholder="example.com">
+<br>
+<button onclick="lookup()">SEARCH</button>
+<div id="result"></div>
+</div>
+<script>
+async function lookup(){
+const d=document.getElementById("domain").value.trim();
+const r=document.getElementById("result");
+if(!/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(d)){r.textContent="أدخل نطاقاً صحيحاً";return;}
+r.textContent="جاري البحث...";
+try{
+const x=await fetch("https://dns.google/resolve?name="+encodeURIComponent(d)+"&type=A");
+const data=await x.json();
+r.textContent=JSON.stringify(data.Answer||data,null,2);
+}catch(e){r.textContent="تعذر الاتصال بخدمة DNS";}
+}
+</script>
+</body>
+</html>
