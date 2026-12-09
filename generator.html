@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator | KARAR CYBER LAB</title>
+<style>
+body {
+  background:#050807;
+  color:#eafff0;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.box {
+  background:#101a14;
+  border:1px solid #00ff66;
+  border-radius:15px;
+  padding:22px;
+  max-width:480px;
+  margin:35px auto;
+}
+input,button {
+  padding:12px;
+  border-radius:8px;
+  margin:8px;
+}
+input {
+  background:#050807;
+  color:white;
+  border:1px solid #00ff66;
+  width:75%;
+}
+button {
+  background:#00ff66;
+  color:#001a08;
+  border:0;
+  font-weight:bold;
+}
+label {
+  display:block;
+  margin:14px;
+}
+#result {
+  overflow-wrap:anywhere;
+  line-height:1.8;
+  margin:18px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>🛡️ KARAR CYBER LAB</h1>
+<h2>🔐 Password Generator</h2>
+
+<div class="box">
+  <p>حدد طول كلمة المرور:</p>
+
+  <input id="length" type="number"
+         min="8" max="64" value="16">
+
+  <label>
+    <input id="numbers" type="checkbox" checked>
+    تضمين الأرقام
+  </label>
+
+  <label>
+    <input id="symbols" type="checkbox" checked>
+    تضمين الرموز
+  </label>
+
+  <button onclick="generate()">إنشاء كلمة مرور</button>
+
+  <p id="result">ستظهر كلمة المرور هنا</p>
+
+  <button onclick="copyPassword()">نسخ النتيجة</button>
+
+  <p>🔒 التوليد محلي داخل جهازك.</p>
+</div>
+
+<script>
+let generated = "";
+
+function generate() {
+  const length = Number(
+    document.getElementById("length").value
+  );
+
+  if (!Number.isInteger(length) || length < 8 || length > 64) {
+    document.getElementById("result").textContent =
+      "اختر طولاً من 8 إلى 64.";
+    return;
+  }
+
+  let chars =
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  if (document.getElementById("numbers").checked) {
+    chars += "0123456789";
+  }
+
+  if (document.getElementById("symbols").checked) {
+    chars += "!@#$%^&*_-+=";
+  }
+
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  generated = "";
+
+  for (let i = 0; i < length; i++) {
+    generated += chars[random[i] % chars.length];
+  }
+
+  document.getElementById("result").textContent = generated;
+}
+
+async function copyPassword() {
+  if (!generated) {
+    document.getElementById("result").textContent =
+      "أنشئ كلمة المرور أولاً.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(generated);
+    document.getElementById("result").textContent =
+      "تم نسخ كلمة المرور بنجاح!";
+  } catch (error) {
+    document.getElementById("result").textContent =
+      "تعذر النسخ من المتصفح.";
+  }
+}
+</script>
+
+</body>
+</html>
+0
+
